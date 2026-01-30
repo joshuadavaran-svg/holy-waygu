@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Holy Waygu — Steakhouse</title>
+  <meta name="description" content="Holy Waygu — a modern steakhouse serving wagyu, tomahawk cuts, and simple sides." />
+
+  <style>
+    :root{
+      --bg:#0f0f12;
+      --card:#15161b;
+      --text:#f3f3f5;
+      --muted:#b9bcc6;
+      --line:rgba(255,255,255,.10);
+      --accent:#d4b06b;
+      --accent2:#7dd3fc;
+      --max:1050px;
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(900px 450px at 18% 8%, rgba(212,176,107,.16), transparent 60%),
+        radial-gradient(700px 420px at 85% 12%, rgba(125,211,252,.11), transparent 55%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Top bar */
+    header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:rgba(15,15,18,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background:linear-gradient(135deg, var(--accent), #ffd6a3);
+      box-shadow:0 0 0 4px rgba(212,176,107,.14);
+    }
+    nav a{
+      color:var(--muted);
+      padding:10px 10px;
+      border-radius:12px;
+    }
+    nav a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:600;
+    }
+    .btn:hover{background:rgba(255,255,255,.10)}
+    .btn.primary{
+      border-color:rgba(212,176,107,.35);
+      background:rgba(212,176,107,.12);
+    }
+    .btn.primary:hover{background:rgba(212,176,107,.18)}
+    .small{font-size:.95rem; color:var(--muted)}
+
+    /* Hero */
+    .hero{
+      padding:46px 0 26px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .heroGrid{grid-template-columns:1fr}
+    }
+    .card{
+      background:rgba(21,22,27,.84);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .heroMain{
+      padding:28px;
+      overflow:hidden;
+      position:relative;
+      min-height:280px;
+    }
+    .heroMain:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(540px 240px at 20% 15%, rgba(212,176,107,.22), transparent 62%),
+        radial-gradient(520px 260px at 90% 35%, rgba(125,211,252,.12), transparent 60%);
+      pointer-events:none;
+    }
+    .heroMain > *{position:relative}
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing:-.7px;
+      line-height:1.1;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      background:rgba(255,255,255,.04);
+      margin-bottom:14px;
+      font-size:.95rem;
+    }
+    .kicker strong{color:var(--text); font-weight:650}
+    .heroP{
+      max-width:52ch;
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:1.05rem;
+    }
+    .heroActions{
+      display:flex; flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .heroSide{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .sideItem{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+    }
+    .sideItem h3{margin:0 0 4px; font-size:1.05rem}
+    .sideItem p{margin:0; color:var(--muted)}
+
+    /* Sections */
+    section{padding:22px 0}
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    h2{
+      margin:0;
+      font-size:1.4rem;
+      letter-spacing:-.2px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .grid2{grid-template-columns:1fr} }
+
+    /* Menu */
+    .menu{
+      padding:18px;
+    }
+    .tabs{
+      display:flex; flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .tab{
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:600;
+      user-select:none;
+    }
+    .tab[aria-selected="true"]{
+      color:var(--text);
+      border-color:rgba(212,176,107,.35);
+      background:rgba(212,176,107,.12);
+    }
+    .menuList{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+    .dish{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+    }
+    .dish h4{
+      margin:0 0 3px;
+      font-size:1.05rem;
+    }
+    .dish p{margin:0; color:var(--muted)}
+    .price{font-weight:700; color:var(--text)}
+    .note{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    /* Info + contact */
+    .infoCard{padding:18px}
+    .infoRow{
+      display:flex; justify-content:space-between; gap:12px;
+      padding:10px 0;
+      border-top:1px solid var(--line);
+    }
+    .infoRow:first-child{border-top:0}
+    .pill{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:.9rem;
+      margin-top:10px;
+      width:fit-content;
+    }
+    form{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      outline:none;
+      font:inherit;
+    }
+    input:focus, textarea:focus{border-color:rgba(125,211,252,.45)}
+    textarea{min-height:110px; resize:vertical}
+    footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      border-top:1px solid var(--line);
+      margin-top:22px;
+    }
+    .footRow{
+      display:flex; flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .mutedLink{color:var(--muted); text-decoration:underline; text-underline-offset:3px}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Holy Waygu Home">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Holy Waygu</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#hours">Hours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn primary" href="#contact">Reserve</a>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="heroGrid">
+        <div class="card heroMain">
+          <div class="kicker"><strong>Modern Steakhouse</strong> • simple, clean, and cooked right</div>
+          <h1>Holy Waygu</h1>
+          <p class="heroP">
+            A chill spot for wagyu and big cuts like tomahawk steak, plus easy sides and desserts.
+            Dress up or come casual — just come hungry.
+          </p>
+          <div class="heroActions">
+            <a class="btn primary" href="#menu">View Menu</a>
+            <a class="btn" href="#contact">Book a Table</a>
+            <a class="btn" href="#hours">See Hours</a>
+          </div>
+          <p class="small" style="margin-top:14px;">
+            Tip: swap in your real address, phone, and photos once you have them.
+          </p>
+        </div>
+
+        <aside class="card heroSide" aria-label="Highlights">
+          <div class="sideItem">
+            <h3>Signature Cut</h3>
+            <p>Tomahawk steak, carved and served hot.</p>
+          </div>
+          <div class="sideItem">
+            <h3>Simple Sides</h3>
+            <p>Brussels sprouts, mushrooms, and more.</p>
+          </div>
+          <div class="sideItem">
+            <h3>Desserts</h3>
+            <p>Lava cake and crème brûlée.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+      <div class="sectionHead">
+        <h2>Menu</h2>
+        <div class="small">A small sample menu (edit prices later).</div>
+      </div>
+
+      <div class="card menu">
+        <div class="tabs" role="tablist" aria-label="Menu categories">
+          <div class="tab" role="tab" tabindex="0" aria-selected="true" data-tab="steaks">Steaks</div>
+          <div class="tab" role="tab" tabindex="0" aria-selected="false" data-tab="sides">Sides</div>
+          <div class="tab" role="tab" tabindex="0" aria-selected="false" data-tab="dessert">Dessert</div>
+          <div class="tab" role="tab" tabindex="0" aria-selected="false" data-tab="vegan">Vegan</div>
+        </div>
+
+        <div class="menuList" id="menuList" aria-live="polite"></div>
+
+        <div class="note">
+          Want this to look even more real? Add 3–6 food photos and keep the menu short.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + HOURS -->
+    <section id="about">
+      <div class="sectionHead">
+        <h2>About</h2>
+        <div class="small">Keep it simple and believable.</div>
+      </div>
+
+      <div class="grid2">
+        <div class="card infoCard">
+          <p style="margin:0 0 10px; color:var(--muted);">
+            Holy Waygu is a modern steakhouse with a focus on quality cuts, clean flavors, and good service.
+            We keep the vibe calm — low music, warm lighting, and food that speaks for itself.
+          </p>
+          <div class="pill">Good for birthdays • dates • family dinners</div>
+        </div>
+
+        <div class="card infoCard" id="hours" aria-label="Hours and location">
+          <div class="infoRow">
+            <div>
+              <strong>Hours</strong>
+              <div class="small">Mon–Thu</div>
+            </div>
+            <div class="small">4:00 PM – 10:00 PM</div>
+          </div>
+          <div class="infoRow">
+            <div class="small">Fri</div>
+            <div class="small">4:00 PM – 11:00 PM</div>
+          </div>
+          <div class="infoRow">
+            <div class="small">Sat</div>
+            <div class="small">2:00 PM – 11:00 PM</div>
+          </div>
+          <div class="infoRow">
+            <div class="small">Sun</div>
+            <div class="small">2:00 PM – 9:00 PM</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <strong>Location</strong>
+            <div class="small">123 Example Ave, Your City, ST</div>
+            <div class="small">Parking in rear lot</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="sectionHead">
+        <h2>Contact / Reservations</h2>
+        <div class="small">This form can email you later (needs setup). For now it just opens a draft.</div>
+      </div>
+
+      <div class="grid2">
+        <div class="card infoCard">
+          <div class="infoRow">
+            <div><strong>Phone</strong></div>
+            <div class="small">(555) 010-2020</div>
+          </div>
+          <div class="infoRow">
+            <div><strong>Email</strong></div>
+            <div class="small">hello@holywaygu.com</div>
+          </div>
+          <div class="infoRow">
+            <div><strong>Dress code</strong></div>
+            <div class="small">Casual / neat</div>
+          </div>
+          <p class="small" style="margin:12px 0 0;">
+            If you want online booking, you can link OpenTable/Resy later.
+          </p>
+        </div>
+
+        <div class="card infoCard">
+          <form id="contactForm">
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <input type="email" id="email" name="email" placeholder="Your email" required />
+            <input type="text" id="date" name="date" placeholder="Preferred day/time (example: Fri 7pm)" />
+            <textarea id="message" name="message" placeholder="Message (party size, any notes)"></textarea>
+            <button class="btn primary" type="submit">Send</button>
+            <div class="small">No spam. We’ll reply when we can.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footRow">
+        <div>© <span id="year"></span> Holy Waygu</div>
+        <div class="small">
+          Built simple • <a class="mutedLink" href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Menu data (easy to edit)
+    const MENU = {
+      steaks: [
+        { name: "Wagyu Steak (Chef’s Cut)", desc: "Rich, tender, cooked to your temperature.", price: "Market" },
+        { name: "Tomahawk Steak", desc: "Big cut, carved and served with house seasoning.", price: "Market" },
+        { name: "Texas-Style Steak", desc: "Classic steak with a bold sear.", price: "$$" },
+        { name: "Lamb", desc: "Simple herbs, clean flavor.", price: "$$" },
+      ],
+      sides: [
+        { name: "Brussels Sprouts", desc: "Crispy edges, light finish.", price: "$" },
+        { name: "Mushrooms", desc: "Pan-seared, garlic + herbs.", price: "$" },
+        { name: "Shishito Peppers", desc: "Blistered, with a squeeze of lemon.", price: "$" },
+        { name: "Roasted Potatoes", desc: "Golden, salty, classic.", price: "$" },
+      ],
+      dessert: [
+        { name: "Lava Cake", desc: "Warm center, served fresh.", price: "$" },
+        { name: "Crème Brûlée", desc: "Crunchy top, smooth inside.", price: "$" },
+        { name: "Ice Cream", desc: "Simple scoop to finish.", price: "$" },
+      ],
+      vegan: [
+        { name: "Chickpea Bowl", desc: "Chickpeas, herbs, lemon, and olive oil.", price: "$" },
+        { name: "Avocado Salad", desc: "Fresh greens, avocado, light dressing.", price: "$" },
+        { name: "Vegan Cheese Plate", desc: "A small shareable bite.", price: "$" },
+      ]
+    };
+
+    const menuList = document.getElementById("menuList");
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+
+    function renderMenu(key){
+      const items = MENU[key] || [];
+      menuList.innerHTML = items.map(item => `
+        <div class="dish">
+          <div>
+            <h4>${item.name}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <div class="price">${item.price}</div>
+        </div>
+      `).join("");
+    }
+
+    function setActiveTab(key){
+      tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === key)));
+      renderMenu(key);
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => setActiveTab(tab.dataset.tab));
+      tab.addEventListener("keydown", (e) => {
+        if(e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          setActiveTab(tab.dataset.tab);
+        }
+      });
+    });
+
+    // Contact form: opens an email draft (no backend needed)
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const date = document.getElementById("date").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent("Holy Waygu Reservation / Message");
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPreferred time: ${date}\n\nMessage:\n${message}\n`
+      );
+
+      // Change this to your real email:
+      window.location.href = `mailto:hello@holywaygu.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Initial load
+    renderMenu("steaks");
+  </script>
+</body>
+</html>
